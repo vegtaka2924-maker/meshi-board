@@ -5,7 +5,7 @@ const yen = amount => amount.toLocaleString("ja-JP") + "円";
 const fullName = shop => [shop.name, shop.branch].filter(Boolean).join(" ");
 const photoAlt = shop => shop.name + "の" + (shop.photoDish || shop.dish);
 const photoSrc = shop => "photos/" + (shop.img || shop.id + ".webp");
-const photoNote = shop => shop.kind === "image" ? "イメージ写真" : "同商品の参考写真";
+const photoNote = shop => shop.kind === "own" ? "この店の写真" : shop.kind === "image" ? "イメージ写真" : "同商品の参考写真";
 const creditId = shop => (shop.img || shop.id).replace(/\..*$/, "");
 const baseFilter = {open:false, chain:false, price:0, walk:0, genre:""};
 const filter = {...baseFilter};
@@ -195,7 +195,9 @@ function openShop(shop) {
   const route = new URL("https://www.google.com/maps/dir/");
   route.search = new URLSearchParams({api:"1",travelmode:"walking",origin:campus.coords.join(","),destination:shop.coords.join(",")});
   const photo = shop.photo ? `<img src="${photoSrc(shop)}" alt="${photoAlt(shop)}">` : "";
-  const credit = !shop.photo ? "" : shop.kind === "image"
+  const credit = !shop.photo ? "" : shop.kind === "own"
+    ? ""
+    : shop.kind === "image"
     ? `<p class="credit">イメージ写真（この店の料理ではありません） · <a href="photo-credits.html#${creditId(shop)}">撮影元・ライセンス</a></p>`
     : `<p class="credit">${shop.photoDish || shop.dish}の参考写真（別の店舗で撮影） · <a href="photo-credits.html#${creditId(shop)}">撮影元・ライセンス</a></p>`;
   dialog.innerHTML = `${photo}<div class="details"><div class="detail-top"><h2 id="detail-title">${shop.dish}</h2>

@@ -272,6 +272,11 @@ const PRICE = {
   soupcafe:{b:1000, d:"ハンバーグロコモコプレート", m:"ハンバーグロコモコプレート（スープ付き）", src:"https://mamaoasis.net/37679.html"},
   chouchou:{b:638, d:"サンドイッチ・パン", m:"パストラミポークとブリーチーズのサンド（390円）とバリバリクリームパン（248円）", src:"https://ameblo.jp/usbay01/entry-12950587679.html"}
 };
+// サイトの作成者がその店で撮った写真（photos/<id>.jpg）
+const OWN_PHOTOS = ["marutoku","poco","berashio","menyamozu","jolly","kamakura","otonoya","farmers","umeumecafe","yurinomori","soupcafe","kuerokuera","panda","ishinoue","bell","journey","g831","chouchou"];
+for (const shop of shops) {
+  if (OWN_PHOTOS.includes(shop.id)) { shop.img = shop.id + ".jpg"; shop.kind = "own"; }
+}
 for (const shop of shops) {
   const p = PRICE[shop.id];
   if (!p) continue;
